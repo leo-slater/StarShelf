@@ -154,9 +154,7 @@ final class AnalysisEngine {
         let names = repos.map(\.fullName).joined(separator: ", ")
         do {
             let results = try await Prompts.analyze(enriched, categories: categories, client: ai) { [weak self] attempt, error in
-                await MainActor.run {
-                    self?.append("Retry \(attempt) for \(names): \(error.localizedDescription)", error: true)
-                }
+                await self?.append("Retry \(attempt) for \(names): \(error.localizedDescription)", error: true)
             }
             let byID = Dictionary(results.map { ($0.id, $0) }, uniquingKeysWith: { a, _ in a })
             for repo in repos {

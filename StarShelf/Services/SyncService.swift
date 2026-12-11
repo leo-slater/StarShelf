@@ -35,9 +35,11 @@ final class SyncService {
 
     func cancel() { task?.cancel() }
 
+    private func setStatus(_ text: String) { status = text }
+
     private func run(mode: Mode, settings: AppSettings, context: ModelContext) async throws {
         let client = GitHubClient(token: settings.githubToken.trimmed, onWait: { [weak self] msg in
-            await MainActor.run { self?.status = msg }
+            await self?.setStatus(msg)
         })
         if settings.githubLogin == nil {
             settings.githubLogin = try? await client.currentUser().login
