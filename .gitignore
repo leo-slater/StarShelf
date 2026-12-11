@@ -1,0 +1,9 @@
+*.xcodeproj/
+*.xcworkspace/
+StarShelf/Resources/Info.plist
+build/
+DerivedData/
+Payload/
+*.ipa
+.DS_Store
+xcuserdata/
