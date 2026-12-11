@@ -126,8 +126,8 @@ final class AnalysisEngine {
     }
 
     private func fetchRepos(_ ids: [Int], context: ModelContext) -> [Repo] {
-        let set = Set(ids)
-        let descriptor = FetchDescriptor<Repo>(predicate: #Predicate { set.contains($0.id) })
+        let idSet = Set(ids)
+        let descriptor = FetchDescriptor<Repo>(predicate: #Predicate { idSet.contains($0.id) })
         return (try? context.fetch(descriptor)) ?? []
     }
 
@@ -141,7 +141,7 @@ final class AnalysisEngine {
         }
         var enriched = inputs
         if let github {
-            enriched = await withTaskGroup(of: (Int, String?).self) { group in
+            enriched = await withTaskGroup(of: (Int, String?).self, returning: [RepoPromptInput].self) { group in
                 for input in inputs {
                     group.addTask { (input.id, await github.readme(fullName: input.fullName, maxChars: 1200)) }
                 }
