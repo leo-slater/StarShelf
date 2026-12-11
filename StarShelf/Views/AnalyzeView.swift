@@ -45,7 +45,7 @@ struct AnalyzeView: View {
                             VStack(alignment: .leading, spacing: 2) {
                                 Text(entry.text)
                                     .font(.caption)
-                                    .foregroundStyle(entry.isError ? .orange : .primary)
+                                    .foregroundStyle(entry.isError ? Color.orange : Color.primary)
                                 Text(entry.date.formatted(date: .omitted, time: .standard))
                                     .font(.caption2).foregroundStyle(.secondary)
                             }
